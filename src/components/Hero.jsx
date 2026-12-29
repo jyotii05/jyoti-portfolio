@@ -58,10 +58,6 @@ export default function Hero() {
             </p>
             <p className="hero__summary">{about.paragraphs[0]}</p>
             <div className="hero__cta">
-              <a href="#projects" className="btn btn--ember" data-magnet>
-                <span data-scramble>View projects</span>
-                <Icon name="arrowRight" size={18} />
-              </a>
               <a href="#contact" className="btn btn--ghost" data-magnet>
                 <Icon name="mail" size={18} />
                 <span data-scramble>Contact me</span>
