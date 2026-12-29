@@ -1,10 +1,9 @@
-// The portal around the portrait: tilted orbits, each carrying one small world.
+// Two circular orbits around the portrait, each carrying one small glowing dot.
 export default function Portal() {
   return (
     <span className="portal" aria-hidden="true">
       <i className="portal__orbit portal__orbit--a"><b /></i>
       <i className="portal__orbit portal__orbit--b"><b /></i>
-      <i className="portal__orbit portal__orbit--c"><b /></i>
     </span>
   )
 }

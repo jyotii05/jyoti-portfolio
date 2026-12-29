@@ -75,21 +75,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- Glitch titles ---------- */
 .glitch { position: relative; }
 .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; padding: inherit; pointer-events: none; opacity: 0; background: none; -webkit-text-fill-color: currentColor; }
-.glitch::before { color: var(--a1); animation: glitch-a 6s steps(1) infinite; }
-.glitch::after { color: var(--a2); animation: glitch-b 6s steps(1) infinite; }
+.glitch::before { color: #22e6ff; animation: glitch-a 4s steps(1) infinite; }
+.glitch::after { color: #ff3df2; animation: glitch-b 4s steps(1) infinite; }
 @keyframes glitch-a {
-  0%, 91%, 100% { opacity: 0; }
-  92% { opacity: 0.9; translate: -5px 0; clip-path: inset(8% 0 58% 0); }
-  94% { opacity: 0.9; translate: 4px 0; clip-path: inset(62% 0 10% 0); }
-  96% { opacity: 0.9; translate: -3px 0; clip-path: inset(34% 0 42% 0); }
-  97% { opacity: 0; }
+  0%, 87%, 99%, 100% { opacity: 0; }
+  88% { opacity: 0.9; translate: -5px 0; clip-path: inset(8% 0 58% 0); }
+  90% { opacity: 0.9; translate: 4px 0; clip-path: inset(62% 0 10% 0); }
+  92% { opacity: 0.9; translate: -3px 0; clip-path: inset(34% 0 42% 0); }
+  94% { opacity: 0.9; translate: 5px 0; clip-path: inset(18% 0 70% 0); }
+  96% { opacity: 0.9; translate: -4px 0; clip-path: inset(48% 0 24% 0); }
 }
 @keyframes glitch-b {
-  0%, 91%, 100% { opacity: 0; }
-  92% { opacity: 0.9; translate: 5px 0; clip-path: inset(55% 0 18% 0); }
-  94% { opacity: 0.9; translate: -4px 0; clip-path: inset(12% 0 66% 0); }
-  96% { opacity: 0.9; translate: 3px 0; clip-path: inset(70% 0 4% 0); }
-  97% { opacity: 0; }
+  0%, 87%, 99%, 100% { opacity: 0; }
+  88% { opacity: 0.9; translate: 5px 0; clip-path: inset(55% 0 18% 0); }
+  90% { opacity: 0.9; translate: -4px 0; clip-path: inset(12% 0 66% 0); }
+  92% { opacity: 0.9; translate: 3px 0; clip-path: inset(70% 0 4% 0); }
+  94% { opacity: 0.9; translate: -5px 0; clip-path: inset(30% 0 50% 0); }
+  96% { opacity: 0.9; translate: 4px 0; clip-path: inset(80% 0 6% 0); }
 }
 
 /* ---------- Navigation ---------- */
@@ -187,7 +189,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .portal__orbit b { position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--oc); box-shadow: 0 0 10px 1px var(--oc); }
 .portal__orbit--a { inset: -9%; --oc: var(--a1); --t: 12s; }
 .portal__orbit--b { inset: -19%; --oc: var(--a2); --t: 20s; animation-direction: reverse; }
-.portal__orbit--c { inset: -29%; --oc: var(--a3); --t: 32s; border-style: dashed; }
 .portal__orbit--b b { top: auto; bottom: -5px; }
 @keyframes orbit { to { rotate: 360deg; } }
 
@@ -471,13 +472,27 @@ html.has-intro:not(.intro-done) { overflow: hidden; }
 /* Landing section: deeper colours for the name, its glitch effect and the orbits */
 .hero { --d1: #3a6fd6; --d2: #7447d1; --d3: #b83a8a; }
 .hero .hero__line--2 { background: linear-gradient(100deg, var(--d1), var(--d2) 52%, var(--d3)); -webkit-background-clip: text; background-clip: text; }
-.hero .glitch::before { color: var(--d1); }
-.hero .glitch::after { color: var(--d3); }
+.hero .glitch::before { color: #22e6ff; }
+.hero .glitch::after { color: #ff3df2; }
 .hero .portal__orbit { border-color: color-mix(in srgb, var(--oc) 85%, transparent); }
 .hero .portal__orbit--a { --oc: var(--d1); }
 .hero .portal__orbit--b { --oc: var(--d3); }
-.hero .portal__orbit--c { --oc: var(--d2); }
 
-/* Footer name glitches in the same deep colours as the hero name */
-.footer__big::before { color: #3a6fd6; }
-.footer__big::after { color: #b83a8a; }
+/* Glitch flickers use the neon colours from the opening */
+.footer__big::before { color: #22e6ff; }
+.footer__big::after { color: #ff3df2; }
+
+/* Only the inner orbit flickers neon, at the same moment as the name glitch (88%-99% of the same 4 s cycle).
+   It keeps its own colour the rest of the time. */
+.hero .portal__orbit--a { animation: orbit var(--t) linear infinite, orbit-flicker 4s steps(1) infinite; }
+.hero .portal__orbit--a b { animation: dot-flicker 4s steps(1) infinite; }
+@keyframes orbit-flicker {
+  0%, 87%, 90%, 94%, 99%, 100% { border-color: color-mix(in srgb, var(--oc) 85%, transparent); box-shadow: none; }
+  88%, 96% { border-color: #22e6ff; box-shadow: 0 0 14px #22e6ff, inset 0 0 14px #22e6ff; }
+  92% { border-color: #ff3df2; box-shadow: 0 0 14px #ff3df2, inset 0 0 14px #ff3df2; }
+}
+@keyframes dot-flicker {
+  0%, 87%, 90%, 94%, 99%, 100% { background: var(--oc); box-shadow: 0 0 10px 1px var(--oc); }
+  88%, 96% { background: #22e6ff; box-shadow: 0 0 14px 3px #22e6ff; }
+  92% { background: #ff3df2; box-shadow: 0 0 14px 3px #ff3df2; }
+}

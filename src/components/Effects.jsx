@@ -11,6 +11,15 @@ export default function Effects() {
     // With the opening animation, the hero starts animating as the curtains begin to open.
     const wait = root.classList.contains('has-intro') ? 1500 : 0
     const ready = setTimeout(() => root.classList.add('is-ready'), wait)
+
+    // Give every glitch and orbit-flicker animation the same start time, so the name glitch
+    // and the orbit flicker always flash at the same moment.
+    const synced = ['glitch-a', 'glitch-b', 'orbit-flicker', 'dot-flicker']
+    const syncGlitch = () =>
+      document.getAnimations?.().forEach((a) => {
+        if (synced.includes(a.animationName)) a.startTime = 0
+      })
+    const syncFrame = requestAnimationFrame(syncGlitch)
     const hero = document.getElementById('home')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce) and (pointer: fine)').matches
 
@@ -95,6 +104,7 @@ export default function Effects() {
 
     return () => {
       clearTimeout(ready)
+      cancelAnimationFrame(syncFrame)
       io?.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
