@@ -19,7 +19,7 @@ npm run preview   # serve the production build
 | What | Where |
 | --- | --- |
 | Photograph | `public/images/profile.jpg` (square, ~800×800 px, under ~200 KB). Until it exists the hero shows a "JJ" monogram. |
-| Resume | `public/resume/Jyoti-Jadhav-Resume.pdf` (keep the same name). The Resume section shows it on the page with pdf.js, so visitors can read it without downloading; the Download buttons use the same file. |
+| Resume | `public/resume/Jyoti-Jadhav-Resume.pdf` (keep the same name). The Resume button in the header opens it in a pop-up drawn with pdf.js, so visitors can read it without downloading; the Download buttons use the same file. |
 
 ## Edit content
 

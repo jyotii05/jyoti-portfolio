@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { navItems, profile } from '../data/content'
+import { navItems } from '../data/content'
 import Icon from './Icon'
 
 // The theme button jumps between parallel realities (three pastel palettes).
@@ -105,10 +105,10 @@ export default function Nav() {
         </nav>
 
         <div className="nav__actions">
-          <a href={profile.resume} download className="nav__resume" data-magnet>
-            <Icon name="download" size={14} />
-            <span data-scramble>Download CV</span>
-          </a>
+          <button type="button" className="nav__resume" onClick={() => window.dispatchEvent(new Event('portfolio:resume'))} aria-haspopup="dialog" data-magnet>
+            <Icon name="file" size={14} />
+            <span data-scramble>Resume</span>
+          </button>
           <button
             type="button"
             className="theme-toggle"

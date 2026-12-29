@@ -33,8 +33,8 @@ const commands = {
     { label: 'github    ', text: profile.github, href: profile.github },
   ],
   resume: () => {
-    window.open(profile.resume, '_blank', 'noopener')
-    return ['Opening resume in a new tab...']
+    setTimeout(() => window.dispatchEvent(new Event('portfolio:resume')), 0)
+    return ['Opening resume...']
   },
   jump: () => {
     window.dispatchEvent(new Event('portfolio:next-reality'))

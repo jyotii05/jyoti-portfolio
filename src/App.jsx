@@ -6,10 +6,10 @@ import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Education from './components/Education'
 import BeyondCode from './components/BeyondCode'
-import Resume from './components/Resume'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Terminal from './components/Terminal'
+import ResumeViewer from './components/ResumeViewer'
 import EasterEggs from './components/EasterEggs'
 import Effects from './components/Effects'
 import Intro from './components/Intro'
@@ -30,10 +30,10 @@ export default function App() {
         <Projects />
         <Education />
         <BeyondCode />
-        <Resume />
         <Contact />
       </main>
       <Footer />
+      <ResumeViewer />
       <Terminal />
       <EasterEggs />
       <Effects />

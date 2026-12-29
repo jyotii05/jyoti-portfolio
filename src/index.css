@@ -127,7 +127,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav--open .mobile-menu__link { animation: rise 0.7s calc(var(--i) * 55ms + 0.1s) var(--ease) backwards; }
 @media (max-width: 1180px) { .nav__name { display: none; } }
 @media (max-width: 1020px) and (min-width: 981px) { .nav__link { padding-inline: 8px; } .nav__link::after { left: 8px; right: 8px; } }
-@media (max-width: 980px) { .nav__links, .nav__resume { display: none; } .nav__toggle { display: block; } }
+@media (max-width: 980px) { .nav__links { display: none; } .nav__toggle { display: block; } }
+@media (max-width: 420px) { .nav__resume { height: 36px; padding: 0 12px; } .nav__actions { gap: 6px; } }
 
 /* ---------- Buttons, pills, tags ---------- */
 .btn { --c: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; clip-path: var(--notch); font: 700 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: filter 0.3s, background-position 0.6s var(--ease), background-color 0.3s; }
@@ -455,10 +456,14 @@ html.has-intro:not(.intro-done) { overflow: hidden; }
   .contact__portal i:nth-child(1) { scale: 0.45; } .contact__portal i:nth-child(2) { scale: 0.7; } .contact__portal i:nth-child(3) { scale: 0.95; }
 }
 
-/* Resume viewer */
-.resume__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }
-.resume__viewer { position: relative; max-width: 900px; min-height: 320px; margin: 0 auto; padding: clamp(10px, 2vw, 22px); border: 1px solid var(--line); background: var(--panel); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* Resume pop-up */
+.resume-modal { width: min(920px, 100%); max-height: 92vh; }
+.resume-modal__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px 12px 22px; border-bottom: 1px solid var(--line); }
+.resume-modal__bar h3 { font-size: 13px; font-weight: 400; color: var(--muted); }
+.resume-modal__close { position: static; flex: none; }
+.resume-modal__body { position: relative; min-height: 320px; overflow-y: auto; padding: clamp(10px, 2.4vw, 24px); }
 .resume__pages { display: grid; gap: clamp(10px, 2vw, 20px); }
 .resume__page { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.8); }
-.resume__status { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; color: var(--muted); }
+.resume__status { position: absolute; inset: 0 0 90px; display: grid; place-content: center; padding: 20px; text-align: center; color: var(--muted); }
 .resume__status a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.resume-modal__end { display: flex; justify-content: center; padding: 22px 0 6px; }
