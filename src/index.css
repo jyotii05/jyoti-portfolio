@@ -477,3 +477,7 @@ html.has-intro:not(.intro-done) { overflow: hidden; }
 .hero .portal__orbit--a { --oc: var(--d1); }
 .hero .portal__orbit--b { --oc: var(--d3); }
 .hero .portal__orbit--c { --oc: var(--d2); }
+
+/* Footer name glitches in the same deep colours as the hero name */
+.footer__big::before { color: #3a6fd6; }
+.footer__big::after { color: #b83a8a; }

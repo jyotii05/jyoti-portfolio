@@ -4,7 +4,7 @@ import Icon from './Icon'
 export default function Footer() {
   return (
     <footer className="footer">
-      <p className="footer__big" aria-hidden="true">
+      <p className="footer__big glitch" data-text={`${profile.nameParts[0]} ${profile.nameParts[2]}`} aria-hidden="true">
         {profile.nameParts[0]} {profile.nameParts[2]}
       </p>
       <div className="container container--wide footer__inner">
