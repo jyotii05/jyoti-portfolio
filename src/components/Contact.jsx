@@ -15,50 +15,46 @@ export default function Contact() {
     }
   }
 
+  const links = [
+    ['linkedin', 'LinkedIn', profile.linkedin],
+    ['github', 'GitHub', profile.github],
+    ['instagram', 'Instagram', profile.instagram],
+  ]
+
   return (
-    <section id="contact" className="section contact">
-      <div className="container contact__inner">
-        <p className="eyebrow reveal">
-          <span className="eyebrow__index">07</span>
-          <span className="eyebrow__rule" />
-          Connect
-        </p>
-        <h2 className="contact__title reveal">Let&rsquo;s connect</h2>
+    <section id="contact" className="contact">
+      <div className="contact__portal" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="container container--wide contact__inner">
+        <p className="eyebrow">Open a portal</p>
+        <h2 className="contact__title" data-reveal="mask">
+          <span className="mask"><span>Let&rsquo;s</span></span>
+          <span className="mask"><span className="serif">connect.</span></span>
+        </h2>
 
-        <div className="contact__email reveal">
-          <a href={`mailto:${profile.email}`} className="contact__email-link">
-            {profile.email}
-          </a>
-          <button className="icon-btn" onClick={copy} aria-label={copied ? 'Email copied' : 'Copy email address'}>
-            <Icon name={copied ? 'check' : 'copy'} size={18} />
+        <div className="contact__email" data-reveal style={{ '--d': '0.2s' }}>
+          <a href={`mailto:${profile.email}`} data-cursor="Write">{profile.email}</a>
+          <button className="icon-btn" onClick={copy} aria-label={copied ? 'Email copied' : 'Copy email address'} data-magnet>
+            <Icon name={copied ? 'check' : 'copy'} size={20} />
           </button>
-          <span className={`contact__copied ${copied ? 'is-shown' : ''}`} role="status">
-            {copied ? 'Copied' : ''}
-          </span>
+          <span role="status" className="mono">{copied ? 'Copied' : ''}</span>
         </div>
 
-        <div className="contact__links reveal">
-          <a href={`mailto:${profile.email}`} className="contact-link">
-            <Icon name="mail" size={20} />
-            <span>Email</span>
-            <Icon name="arrowUpRight" size={16} className="contact-link__arrow" />
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="contact-link">
-            <Icon name="linkedin" size={18} />
-            <span>LinkedIn</span>
-            <Icon name="arrowUpRight" size={16} className="contact-link__arrow" />
-          </a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="contact-link">
-            <Icon name="github" size={19} />
-            <span>GitHub</span>
-            <Icon name="arrowUpRight" size={16} className="contact-link__arrow" />
-          </a>
-          <a href={profile.instagram} target="_blank" rel="noopener noreferrer" className="contact-link">
-            <Icon name="instagram" size={19} />
-            <span>Instagram</span>
-            <Icon name="arrowUpRight" size={16} className="contact-link__arrow" />
-          </a>
-        </div>
+        <ul className="contact__links" data-reveal style={{ '--d': '0.3s' }}>
+          {links.map(([icon, label, href]) => (
+            <li key={label}>
+              <a href={href} target="_blank" rel="noopener noreferrer" data-magnet>
+                <Icon name={icon} size={20} />
+                <span data-scramble>{label}</span>
+                <Icon name="arrowUpRight" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

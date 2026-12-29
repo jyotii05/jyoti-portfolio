@@ -1,12 +1,14 @@
-export default function SectionHeader({ index, realm, title, children }) {
+export default function SectionHeader({ label, title, children }) {
   return (
-    <div className="section-header reveal">
-      <p className="eyebrow">
-        <span className="eyebrow__index">{index}</span>
-        <span className="eyebrow__rule" />
-        {realm}
-      </p>
-      <h2 className="section-title">{title}</h2>
+    <div className="section-header" data-reveal="mask">
+      <div>
+        <p className="eyebrow">{label}</p>
+        <h2 className="section-title">
+          <span className="mask">
+            <span className="glitch" data-text={title}>{title}</span>
+          </span>
+        </h2>
+      </div>
       {children}
     </div>
   )

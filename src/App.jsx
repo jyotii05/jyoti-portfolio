@@ -1,6 +1,3 @@
-import useReveal from './hooks/useReveal'
-import Starfield from './components/Starfield'
-import CursorGlow from './components/CursorGlow'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -13,16 +10,16 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Terminal from './components/Terminal'
 import EasterEggs from './components/EasterEggs'
+import Effects from './components/Effects'
+import Intro from './components/Intro'
+import Cosmos from './components/Cosmos'
 
 export default function App() {
-  useReveal()
-
   return (
     <>
+      <Intro />
+      <Cosmos />
       <a href="#main" className="skip-link">Skip to content</a>
-      <Starfield />
-      <div className="nebula" aria-hidden="true" />
-      <CursorGlow />
       <Nav />
       <main id="main">
         <Hero />
@@ -37,6 +34,7 @@ export default function App() {
       <Footer />
       <Terminal />
       <EasterEggs />
+      <Effects />
     </>
   )
 }

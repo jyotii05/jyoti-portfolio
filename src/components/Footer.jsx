@@ -4,25 +4,25 @@ import Icon from './Icon'
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__inner">
+      <p className="footer__big" aria-hidden="true">
+        {profile.nameParts[0]} {profile.nameParts[2]}
+      </p>
+      <div className="container container--wide footer__inner">
         <p>&copy; 2026 {profile.name}</p>
         <nav className="footer__links" aria-label="Footer">
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="footer__link">
             <Icon name="github" size={15} />
             GitHub
           </a>
-          <span aria-hidden="true">·</span>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="footer__link">
             <Icon name="linkedin" size={14} />
             LinkedIn
           </a>
-          <span aria-hidden="true">·</span>
           <a href={`mailto:${profile.email}`} className="footer__link">
             <Icon name="mail" size={15} />
             Email
           </a>
-          <span aria-hidden="true">·</span>
-          <a href={profile.resume} download className="footer__resume">
+          <a href={profile.resume} download className="footer__link">
             <Icon name="download" size={14} />
             Resume
           </a>
@@ -35,7 +35,8 @@ export default function Footer() {
             title="Ctrl + /"
           >
             &lt; / &gt;
-          </button> Built with code &amp; curiosity.
+          </button>{' '}
+          Built with code &amp; curiosity.
         </p>
       </div>
     </footer>

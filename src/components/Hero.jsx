@@ -1,79 +1,92 @@
 import { useState } from 'react'
-import { profile } from '../data/content'
+import { about, profile, skillGroups } from '../data/content'
 import Icon from './Icon'
+import Portal from './Portal'
 
 export default function Hero() {
   const [photoMissing, setPhotoMissing] = useState(false)
+  const first = profile.nameParts[0]
+  const middle = profile.nameParts[1]
+  const last = profile.nameParts[profile.nameParts.length - 1]
+  const current = about.facts.find((f) => f.label === 'Currently')
+  const stack = [...new Set(skillGroups.slice(0, 3).flatMap((g) => g.items))].slice(0, 9)
 
   return (
     <section id="home" className="hero">
-      <div className="container hero__inner">
-        <div className="hero__text">
+      <div className="container container--wide hero__grid">
+        <article className="bcard bcard--name" style={{ '--k': 0 }}>
+          <figure className="hero__avatar">
+            <Portal />
+            {photoMissing ? (
+              <div className="hero__fallback" role="img" aria-label={profile.name}>JJ</div>
+            ) : (
+              <img
+                src={profile.photo}
+                alt={`Portrait of ${profile.name}`}
+                width="320"
+                height="320"
+                fetchPriority="high"
+                onError={() => setPhotoMissing(true)}
+              />
+            )}
+          </figure>
+          <div className="bcard__row">
+            {current && (
+              <a href="#experience" className="pill">
+                <i className="pill__dot" aria-hidden="true" />
+                <span>
+                  <b>Now</b> {current.value}
+                </span>
+              </a>
+            )}
+            <span className="mono hero__tag">Earth-2026 // Prime timeline</span>
+          </div>
+
           <h1 className="hero__name" aria-label={profile.name}>
-            {profile.nameParts.map((part, i) => (
-              <span className="hero__name-line" key={part} aria-hidden="true">
-                <span style={{ '--d': `${0.15 + i * 0.12}s` }}>{part}</span>
-              </span>
-            ))}
+            <span className="hero__line glitch" data-text={first} aria-hidden="true">
+              {first}
+            </span>
+            <em className="hero__mid" aria-hidden="true">{middle}</em>
+            <span className="hero__line hero__line--2 glitch" data-text={last} aria-hidden="true">
+              {last}
+            </span>
           </h1>
-          <p className="hero__role">
-            <span className="hero__role-line" aria-hidden="true" />
-            {profile.role}
-          </p>
 
-          <div className="hero__actions">
-            <a href="#projects" className="btn btn--primary">
-              View Projects
-              <Icon name="arrowRight" size={18} />
-            </a>
-            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              <Icon name="file" size={18} />
-              View Resume
-            </a>
-          </div>
-
-          <div className="hero__social">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="social-link">
-              <Icon name="github" size={18} />
-              GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="social-link">
-              <Icon name="linkedin" size={17} />
-              LinkedIn
-            </a>
-          </div>
-        </div>
-
-        <div className="hero__visual">
-          <div className="orbit">
-            <div className="orbit__ring orbit__ring--1"><span className="orbit__body" /></div>
-            <div className="orbit__ring orbit__ring--2"><span className="orbit__body orbit__body--sm" /></div>
-            <div className="orbit__glow" />
-            <div className="hero__photo">
-              {photoMissing ? (
-                <div className="hero__photo-fallback" role="img" aria-label="Jyoti Nagesh Jadhav">
-                  JJ
-                </div>
-              ) : (
-                <img
-                  src={profile.photo}
-                  alt="Portrait of Jyoti Nagesh Jadhav"
-                  width="480"
-                  height="480"
-                  fetchPriority="high"
-                  decoding="async"
-                  onError={() => setPhotoMissing(true)}
-                />
-              )}
+          <div className="hero__bottom">
+            <p className="hero__role">
+              <span className="serif">{profile.role}</span>
+            </p>
+            <p className="hero__summary">{about.paragraphs[0]}</p>
+            <div className="hero__cta">
+              <a href="#projects" className="btn btn--ember" data-magnet>
+                <span data-scramble>Enter my universe</span>
+                <Icon name="arrowRight" size={18} />
+              </a>
+              <a href="#contact" className="btn btn--ghost" data-magnet>
+                <Icon name="mail" size={18} />
+                <span data-scramble>Contact me</span>
+              </a>
+              <div className="hero__social">
+                <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-magnet>
+                  <Icon name="github" size={20} />
+                </a>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-magnet>
+                  <Icon name="linkedin" size={19} />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        </article>
 
-      <a href="#about" className="hero__scroll" aria-label="Scroll to About section">
-        <span>Scroll</span>
-        <span className="hero__scroll-line" />
-      </a>
+        <aside className="bcard bcard--stack" data-spot style={{ '--k': 2 }}>
+          <p className="mono bcard__label">Core tech across every timeline</p>
+          <ul className="tags tags--sm">
+            {stack.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </aside>
+      </div>
     </section>
   )
 }

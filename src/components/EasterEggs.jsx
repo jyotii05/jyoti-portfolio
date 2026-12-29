@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Konami-style sequence (↑ ↑ ↓ ↓ ← → ← →) triggers a brief star warp and a small toast.
+// Konami-style sequence (↑ ↑ ↓ ↓ ← → ← →) shows a small toast.
 const SEQUENCE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']
 
 export default function EasterEggs() {
@@ -16,14 +16,9 @@ export default function EasterEggs() {
         progress.current += 1
         if (progress.current === SEQUENCE.length) {
           progress.current = 0
-          window.dispatchEvent(new Event('portfolio:warp'))
-          document.documentElement.classList.add('dev-mode')
           setToast(true)
           clearTimeout(timer.current)
-          timer.current = setTimeout(() => {
-            setToast(false)
-            document.documentElement.classList.remove('dev-mode')
-          }, 3200)
+          timer.current = setTimeout(() => setToast(false), 3200)
         }
       } else {
         progress.current = e.key === SEQUENCE[0] ? 1 : 0
@@ -33,8 +28,8 @@ export default function EasterEggs() {
 
     console.log(
       '%c</> Hello, fellow developer.%c\nPress Ctrl + / to open the terminal.',
-      'color:#8b9cff;font:600 14px monospace',
-      'color:#9aa0b4;font:12px monospace',
+      'color:#c9b8f0;font:600 14px monospace',
+      'color:#96a0b8;font:12px monospace',
     )
 
     return () => {

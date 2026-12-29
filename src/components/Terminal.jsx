@@ -15,6 +15,7 @@ const commands = {
     '  certs        certifications',
     '  contact      how to reach me',
     '  resume       open resume',
+    '  jump         travel to another reality',
     '  clear        clear the screen',
     '  exit         close terminal',
   ],
@@ -34,6 +35,10 @@ const commands = {
   resume: () => {
     window.open(profile.resume, '_blank', 'noopener')
     return ['Opening resume in a new tab...']
+  },
+  jump: () => {
+    window.dispatchEvent(new Event('portfolio:next-reality'))
+    return ['Opening a portal... reality shifted.']
   },
   ls: () => ['about/  skills/  experience/  projects/  education/  contact/'],
   sudo: () => ['Nice try. Permission denied.'],
@@ -133,7 +138,7 @@ export default function Terminal() {
             <i />
             <i />
           </span>
-          <span className="terminal__title">jyoti@portfolio: ~</span>
+          <span className="terminal__title">jyoti@earth-2026: ~</span>
           <button className="terminal__close" onClick={() => setOpen(false)} aria-label="Close terminal">
             esc
           </button>

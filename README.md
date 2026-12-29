@@ -3,7 +3,7 @@
 🌐 **Live Portfolio:** https://jyoti-jadhav.vercel.app
 
 
-React + Vite. No UI or animation libraries; animations are CSS plus one small canvas starfield.
+React + Vite. No UI or animation libraries. "Multiverse" design: deep-space background with a warp starfield, portals, holographic cards and glitch titles. Dark background with soft pastel accents (the opening animation keeps its brighter deep-space colours). The orbit button in the nav jumps between three pastel realities (Lavender, Peach, Mint). Type is Orbitron, Space Grotesk and Space Mono (Google Fonts). Earlier designs are saved in `old-design-backup/` (`v3-glass/` is the previous layout).
 
 ## Run locally
 
@@ -37,7 +37,13 @@ so link previews work on LinkedIn and other platforms.
 Import the folder/repository in Vercel. It detects Vite automatically
 (build command `npm run build`, output directory `dist`). No extra configuration is needed.
 
+## Motion
+
+A warp starfield that stretches as you scroll, a portal opening sequence, orbit rings around the portrait, glitching titles, scroll-lit About text, 3D tilt on cards and fade-in reveals. Motion is switched off for visitors who prefer reduced motion. The effects live in `src/components/Cosmos.jsx`, `Portal.jsx`, `Intro.jsx` and `Effects.jsx`.
+
 ## Hidden extras
 
-- `Ctrl + /` (or `Cmd + /`), or click the `< / >` in the footer: opens a small terminal. Try `help`.
-- `↑ ↑ ↓ ↓ ← → ← →`: a short "developer mode" star warp.
+- `Ctrl + /` (or `Cmd + /`), or the `< / >` in the footer: opens a small terminal. Try `help`.
+- `↑ ↑ ↓ ↓ ← → ← →`: shows a small "developer mode" toast.
+- Type `jump` in the terminal to change reality.
+- Project screenshots are in `public/images/projects/`; set `image` on a project in `src/data/content.js` to change one.
