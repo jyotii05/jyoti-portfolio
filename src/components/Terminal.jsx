@@ -138,7 +138,7 @@ export default function Terminal() {
             <i />
             <i />
           </span>
-          <span className="terminal__title">jyoti@earth-2026: ~</span>
+          <span className="terminal__title">jyoti@earth-2027: ~</span>
           <button className="terminal__close" onClick={() => setOpen(false)} aria-label="Close terminal">
             esc
           </button>

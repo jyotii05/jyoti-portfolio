@@ -8,7 +8,7 @@ export default function Footer() {
         {profile.nameParts[0]} {profile.nameParts[2]}
       </p>
       <div className="container container--wide footer__inner">
-        <p>&copy; 2026 {profile.name}</p>
+        <p>&copy; 2027 {profile.name}</p>
         <nav className="footer__links" aria-label="Footer">
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="footer__link">
             <Icon name="github" size={15} />

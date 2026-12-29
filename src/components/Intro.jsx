@@ -32,7 +32,7 @@ export default function Intro() {
           <b>{initials}</b>
         </span>
         <span className="intro__name">{profile.name.split(' ').filter((_, i, a) => i === 0 || i === a.length - 1).join(' ')}</span>
-        <span className="intro__status">Entering Earth-2026</span>
+        <span className="intro__status">Entering Earth-2027</span>
       </div>
     </div>
   )

@@ -39,7 +39,7 @@ export default function Hero() {
                 </span>
               </a>
             )}
-            <span className="mono hero__tag">Earth-2026 // Prime timeline</span>
+            <span className="mono hero__tag">Earth-2027 // Prime timeline</span>
           </div>
 
           <h1 className="hero__name" aria-label={profile.name}>
