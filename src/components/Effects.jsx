@@ -4,7 +4,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 
 // One motion language for the whole site: soft fade-and-rise reveals, staggered intros, scroll-linked
 // progress, a light that follows the pointer on holographic cards (which also tilt), and hero parallax.
-// Visitors who prefer reduced motion get static content.
+// Visitors who prefer reduced motion get static content on mouse devices; phones and tablets keep the motion.
 export default function Effects() {
   useEffect(() => {
     const root = document.documentElement
@@ -12,7 +12,7 @@ export default function Effects() {
     const wait = root.classList.contains('has-intro') ? 1500 : 0
     const ready = setTimeout(() => root.classList.add('is-ready'), wait)
     const hero = document.getElementById('home')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce) and (pointer: fine)').matches
 
     // Reveal on scroll
     const targets = document.querySelectorAll('[data-reveal]')

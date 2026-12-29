@@ -15,7 +15,7 @@ function Count({ to, suffix = '' }) {
 
   useEffect(() => {
     const el = ref.current
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce) and (pointer: fine)').matches || !('IntersectionObserver' in window)) {
       setV(to)
       return
     }

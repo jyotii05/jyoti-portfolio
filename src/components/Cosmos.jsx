@@ -8,7 +8,7 @@ export default function Cosmos() {
   useEffect(() => {
     const cv = ref.current
     const ctx = cv.getContext('2d')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce) and (pointer: fine)').matches
     const spawn = (z) => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z, c: Math.random() })
     let stars = []
     let colors = []

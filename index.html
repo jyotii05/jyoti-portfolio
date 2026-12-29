@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#0e0c18" />
     <meta name="color-scheme" content="dark" />
     <script>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('has-intro')
+      if (!window.matchMedia('(prefers-reduced-motion: reduce) and (pointer: fine)').matches) document.documentElement.classList.add('has-intro')
       try {
         var r = localStorage.getItem('reality')
         document.documentElement.dataset.theme = r === 'peach' || r === 'mint' ? r : 'lavender'

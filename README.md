@@ -39,7 +39,7 @@ Import the folder/repository in Vercel. It detects Vite automatically
 
 ## Motion
 
-A warp starfield that stretches as you scroll, a portal opening sequence, orbit rings around the portrait, glitching titles, scroll-lit About text, 3D tilt on cards and fade-in reveals. Motion is switched off for visitors who prefer reduced motion. The effects live in `src/components/Cosmos.jsx`, `Portal.jsx`, `Intro.jsx` and `Effects.jsx`.
+A warp starfield that stretches as you scroll, a portal opening sequence, orbit rings around the portrait, glitching titles, scroll-lit About text, 3D tilt on cards and fade-in reveals. Motion is switched off for visitors who prefer reduced motion on a computer with a mouse; phones and tablets always keep the animations. The effects live in `src/components/Cosmos.jsx`, `Portal.jsx`, `Intro.jsx` and `Effects.jsx`.
 
 ## Hidden extras
 
