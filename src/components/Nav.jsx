@@ -105,9 +105,9 @@ export default function Nav() {
         </nav>
 
         <div className="nav__actions">
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="nav__resume" data-magnet>
-            <span data-scramble>Resume</span>
-            <Icon name="arrowUpRight" size={14} />
+          <a href={profile.resume} download className="nav__resume" data-magnet>
+            <Icon name="download" size={14} />
+            <span data-scramble>Download CV</span>
           </a>
           <button
             type="button"

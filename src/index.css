@@ -454,3 +454,11 @@ html.has-intro:not(.intro-done) { overflow: hidden; }
   .contact__portal i { opacity: 0.2; }
   .contact__portal i:nth-child(1) { scale: 0.45; } .contact__portal i:nth-child(2) { scale: 0.7; } .contact__portal i:nth-child(3) { scale: 0.95; }
 }
+
+/* Resume viewer */
+.resume__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }
+.resume__viewer { position: relative; max-width: 900px; min-height: 320px; margin: 0 auto; padding: clamp(10px, 2vw, 22px); border: 1px solid var(--line); background: var(--panel); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.resume__pages { display: grid; gap: clamp(10px, 2vw, 20px); }
+.resume__page { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.8); }
+.resume__status { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; color: var(--muted); }
+.resume__status a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
