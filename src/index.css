@@ -467,3 +467,13 @@ html.has-intro:not(.intro-done) { overflow: hidden; }
 .resume__status { position: absolute; inset: 0 0 90px; display: grid; place-content: center; padding: 20px; text-align: center; color: var(--muted); }
 .resume__status a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .resume-modal__end { display: flex; justify-content: center; padding: 22px 0 6px; }
+
+/* Landing section: deeper colours for the name, its glitch effect and the orbits */
+.hero { --d1: #3a6fd6; --d2: #7447d1; --d3: #b83a8a; }
+.hero .hero__line--2 { background: linear-gradient(100deg, var(--d1), var(--d2) 52%, var(--d3)); -webkit-background-clip: text; background-clip: text; }
+.hero .glitch::before { color: var(--d1); }
+.hero .glitch::after { color: var(--d3); }
+.hero .portal__orbit { border-color: color-mix(in srgb, var(--oc) 85%, transparent); }
+.hero .portal__orbit--a { --oc: var(--d1); }
+.hero .portal__orbit--b { --oc: var(--d3); }
+.hero .portal__orbit--c { --oc: var(--d2); }
